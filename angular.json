@@ -1,0 +1,56 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "analytics": false,
+    "cache": {
+      "enabled": false
+    }
+  },
+  "projects": {
+    "core": {
+      "projectType": "library",
+      "root": "packages/core",
+      "sourceRoot": "packages/core/src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "packages/core/tsconfig.lib.json",
+            "outputPath": "packages/core/dist"
+          }
+        }
+      }
+    },
+    "angular": {
+      "projectType": "library",
+      "root": "packages/angular",
+      "sourceRoot": "packages/angular/src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "packages/angular/tsconfig.lib.json",
+            "outputPath": "packages/angular/dist",
+            "allowedNonPeerDependencies": ["^@apollo-orbit/core$"]
+          }
+        }
+      }
+    },
+    "react": {
+      "projectType": "library",
+      "root": "packages/react",
+      "sourceRoot": "packages/react/src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "packages/react/tsconfig.lib.json",
+            "outputPath": "packages/react/dist",
+            "allowedNonPeerDependencies": ["^@apollo-orbit/core$"]
+          }
+        }
+      }
+    }
+  }
+}

@@ -8,6 +8,9 @@
     "type": "git",
     "url": "git+https://github.com/wassim-k/apollo-orbit.git"
   },
+  "exports": {
+    ".": "./src/index.ts"
+  },
   "keywords": [
     "apollo",
     "@apollo/client",
@@ -23,9 +26,8 @@
     "access": "public"
   },
   "scripts": {
-    "build": "ng-packagr --config ./tsconfig.lib.json -p ng-package.json",
+    "build": "ng build react",
     "clean": "rimraf dist",
-    "prebuild": "yarn clean",
     "codegen:test": "graphql-codegen --config ./tests/graphql/codegen.ts"
   },
   "peerDependencies": {
